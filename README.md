@@ -1,4 +1,7 @@
 # AI Code Studio v4.4
+## Скриншот интерфейса / Interface Screenshot
+![AI Code Studio v4.4](images/screenshots.png)
+
 
 Десктопная утилита на Python (`CustomTkinter`) для автоматизации разработки программ в связке с веб-чатом Google AI Mode и текстовым редактором (Notepad++ / Блокнот).
 
