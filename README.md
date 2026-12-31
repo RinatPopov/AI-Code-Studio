@@ -53,7 +53,7 @@ pyinstaller --noconsole --onefile --icon="icon_R_bright.ico" --add-data "icon_R_
 
 ## Автор / Author
 **Попов Ринат Рашитович (Rinat Popov)**
-- GitHub: [https://github.com](https://github.com)
-- YouTube: [@RinatPopovIT](https://youtube.com)
-- Telegram: [@RinatPopovI_IT](https://t.me)
+- GitHub: [https://github.com](https://github.com/RinatPopov)
+- YouTube: [@RinatPopovIT](https://www.youtube.com/@RinatPopovIT)
+- Telegram: [@RinatPopovI_IT](https://t.me/RinatPopovI_IT)
 - Email: rinatgul@gmail.com
