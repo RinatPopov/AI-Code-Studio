@@ -1,0 +1,21 @@
+# System & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local backups & builds
+_history/
+_stable/
+build/
+dist/
+*.exe
+*.spec
+*_config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
