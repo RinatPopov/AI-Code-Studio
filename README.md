@@ -45,7 +45,7 @@ python ai_code_studio.py
 
 ## Сборка в автономный `.exe` / Build Standalone `.exe`
 ```bash
-pyinstaller --noconsole --onefile --icon="icon_R_bright.ico" --add-data "icon_R_bright.ico;." --collect-all customtkinter --name "AI_Code_Studio_v4.4" ai_code_studio.py
+pyinstaller --noconsole --onefile --icon="icon_R_bright.ico" --add-data "icon_R_bright.ico;." --collect-all customtkinter --name "AI_Code_Studio_v5.1" ai_code_studio.py
 ```
 > **Примечание:** при переносе скомпилированного `.exe` на другой ПК копируйте только сам `.exe` файл (без локального `studio_config.json`), чтобы программа при первом запуске автоматически определила пути на новой системе.
 
