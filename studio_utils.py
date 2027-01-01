@@ -1,4 +1,4 @@
-# Часть №1 | Версия v4.4: Утилиты JSON, иконка (включая EXE), центрирование и AST
+# Часть №1 | Версия v5.1: Утилиты JSON, иконка (включая EXE), центрирование и AST
 import os
 import re
 import ast
@@ -25,7 +25,7 @@ _BASE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 ICON_PATH = find_exe([os.path.join(_BASE_DIR, "icon_R_bright.ico"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "icon_R_bright.ico"), "icon_R_bright.ico"])
 
 def apply_window_branding(win, parent=None, w: int = 0, h: int = 0):
-    try: ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("RinatPopov.AICodeStudio.4.4")
+    try: ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("RinatPopov.AICodeStudio.5.1")
     except Exception: pass
     if ICON_PATH: win.after(50, lambda: win.iconbitmap(ICON_PATH))
     if w and h:
@@ -38,7 +38,7 @@ def check_python_syntax(code: str) -> tuple[bool, str]:
     try: ast.parse(code); return True, "OK"
     except SyntaxError as e: return False, f"Line {e.lineno}: {e.msg}"
 
-# Часть №2 | Версия v4.4: Менеджер страховки версий (_history и _stable)
+# Часть №2 | Версия v5.1: Менеджер страховки версий (_history и _stable)
 class VersionVault:
     @staticmethod
     def _ensure_dirs(target_file: str):
@@ -69,32 +69,29 @@ class VersionVault:
         if os.path.exists(src): cls.save_snapshot(target_file); shutil.copy2(src, target_file); return True
         return False
 
-# Часть №3 | Версия v4.4: Приоритет маркера [ДАЛЬШЕ] над [КОНЕЦ] и парсер блоков
-def needs_continuation(text: str) -> bool:
+# Часть №3 | Версия v5.1: Потоковый парсер свежей части и умная склейка
+def get_latest_segment(text: str) -> str:
     head = re.split(r"Задайте вопрос|Ask a follow-up", text, maxsplit=1)[0]
-    tail = head[-400:].lower()
+    parts = re.split(r"\n\s*дальше\s*\n", head, flags=re.IGNORECASE)
+    return parts[-1] if parts else head
+
+def needs_continuation(text: str) -> bool:
+    tail = get_latest_segment(text)[-400:].lower()
     if "[дальше]" in tail: return True
     if "[конец]" in tail: return False
     return bool(re.search(r"напишите\s*[«\"']?(?:продолжай|продолжить|дальше|часть\s*\d+|continue)|выдал\s+следующую|next\s+part", tail))
 
 def extract_code_blocks(text: str) -> list[str]:
-    clean_text = re.split(r"Задайте вопрос|Ask a follow-up|Все потоки|© 2006", text, maxsplit=1)[0]
-    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", clean_text, re.DOTALL | re.IGNORECASE)
+    seg = re.split(r"Все потоки|© 2006", get_latest_segment(text), maxsplit=1)[0]
+    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", seg, re.DOTALL | re.IGNORECASE)
     if blocks: return [b.strip() for b in blocks if b.strip()]
     stops = r"(?=\n\s*(?:Используйте код|Use code with caution|Напишите|\[ДАЛЬШЕ\]|\[КОНЕЦ\]|Видео|Все|Режим ИИ|Теперь|После|Запустите|Если\s+нужно|#[^\n]*?(?:Часть|Part)\s*№?\s*\d+)|\Z)"
-    page_blocks = re.findall(r"(?im)^(#[^\n]*?(?:Часть|Part)\s*№?\s*\d+[^\n]*\n.*?)" + stops, clean_text, re.DOTALL)
+    page_blocks = re.findall(r"(?im)^(#[^\n]*?(?:Часть|Part)\s*№?\s*\d+[^\n]*\n.*?)" + stops, seg, re.DOTALL)
     return [b.strip() for b in page_blocks if b.strip()]
 
 def split_into_parts(code: str) -> dict:
-    pattern = re.compile(r"(?im)^(#[^\n]*?(?:Часть|Part)\s*№?\s*(\d+)[^\n]*\n)")
-    matches = list(pattern.finditer(code))
-    if not matches: return {}
-    parts = {}
-    for i, m in enumerate(matches):
-        num, start = int(m.group(2)), m.start()
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(code)
-        parts[num] = code[start:end].rstrip() + "\n"
-    return parts
+    matches = list(re.finditer(r"(?im)^(#[^\n]*?(?:Часть|Part)\s*№?\s*(\d+)[^\n]*\n)", code))
+    return {int(m.group(2)): code[m.start():(matches[i + 1].start() if i + 1 < len(matches) else len(code))].rstrip() + "\n" for i, m in enumerate(matches)}
 
 def merge_code_parts(old_code: str, new_blocks: list[str]) -> str:
     combined_new = "\n\n".join(new_blocks).strip()

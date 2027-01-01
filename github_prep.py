@@ -1,4 +1,4 @@
-# Часть №1 | Версия v4.4: Умный сканер проекта, автопоиск главного файла и README.md
+# Часть №1 | Версия v5.1: Умный сканер проекта, автопоиск главного файла и README.md
 import os
 import shutil
 import subprocess
@@ -33,7 +33,7 @@ def export_github_pack(src_dir: str, dst_dir: str, md_mode: str, desc: str) -> i
     return copied
 
 
-# Часть №2 | Версия v4.4: Окно мастера GitHub с поддержкой RU / EN
+# Часть №2 | Версия v5.1: Окно мастера GitHub с поддержкой RU / EN
 GH_TXT = {
     "ru": ("1. Откуда брать проект (исходная папка):", "2. Куда сохранить чистый пакет для GitHub:", "Формат файла README.md:", ["Пустой (заголовок)", "Шаблон с описанием"], "Краткое описание проекта для README.md:", "Собрать и открыть папку", "Открыть Git Bash здесь", "Автоисключение: _history, _stable, dist, build, *.exe, *_config.json", "Обзор..."),
     "en": ("1. Source project folder:", "2. Destination folder for GitHub pack:", "README.md format:", ["Empty (title only)", "Template with description"], "Short project description for README.md:", "Build & Open Folder", "Open Git Bash Here", "Auto-excluded: _history, _stable, dist, build, *.exe, *_config.json", "Browse...")
@@ -42,7 +42,7 @@ GH_TXT = {
 class GitHubPrepWindow(ctk.CTkToplevel):
     def __init__(self, parent, default_src: str = "", default_desc: str = "", on_log=None, lang: str = "ru"):
         super().__init__(parent)
-        self.t = GH_TXT.get(lang, GH_TXT["ru"]); self.title("GitHub Release Prep — v4.4"); self.on_log = on_log
+        self.t = GH_TXT.get(lang, GH_TXT["ru"]); self.title("GitHub Release Prep — v5.1"); self.on_log = on_log
         apply_window_branding(self, parent, 650, 500); self.transient(parent); self.grab_set()
         self.bind("<Escape>", lambda e: self.destroy())
 
@@ -64,7 +64,7 @@ class GitHubPrepWindow(ctk.CTkToplevel):
         self.st_lbl = ctk.CTkLabel(self, text=self.t[7], font=("Arial", 11), text_color="#8899A6"); self.st_lbl.pack(pady=4)
 
 
-# Часть №3 | Версия v4.4: Выбор папок, экспорт файлов и запуск Git Bash
+# Часть №3 | Версия v5.1: Выбор папок, экспорт файлов и запуск Git Bash
     def _row_path(self, label: str, initial: str, attr_name: str):
         f = ctk.CTkFrame(self); f.pack(fill="x", padx=16, pady=6)
         ctk.CTkLabel(f, text=label, font=("Arial", 11, "bold")).pack(anchor="w", padx=10, pady=(6, 0))
